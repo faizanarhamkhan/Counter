@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Counter</title>
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #e1960b, #764ba2);
+            font-family: Arial, sans-serif;
+        }
+
+        .card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 10px 40px 40px rgba(0,0,0,0.2);
+            width: 320px;
+        }
+
+        h1 {
+            font-size: 70px;
+            margin: 20px 0;
+            transition: 0.3s;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin: 10px 5px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: scale(1.1);
+        }
+
+        .increase { background: #4CAF50; color: white; }
+        .decrease { background: #f44336; color: white; }
+        .reset { background: #555; color: white; }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h1 id="count">0</h1>
+
+        <button class="increase">+</button>
+        <button class="decrease">-</button>
+        <button class="reset">Reset</button>
+    </div>
+
+    <script>
+        var count = 0;
+
+        var display = document.getElementById("count");
+        var increaseBtn = document.querySelector(".increase");
+        var decreaseBtn = document.querySelector(".decrease");
+        var resetBtn = document.querySelector(".reset");
+
+        function updateDisplay() {
+            display.innerText = count;
+
+            if (count > 0) {
+                display.style.color = "green";
+            } 
+            else {
+                display.style.color = "black";
+            }
+
+            display.style.transform = "scale(1.2)";
+            setTimeout(function() {
+                display.style.transform = "scale(1)";
+            }, 150);
+        }
+
+        increaseBtn.addEventListener("click", function() {
+            count++;
+            updateDisplay();
+        });
+
+        decreaseBtn.addEventListener("click", function() {
+            if (count > 0) {
+                count--;
+                updateDisplay();
+            }
+        });
+
+        resetBtn.addEventListener("click", function() {
+            count = 0;
+            updateDisplay();
+        });
+    </script>
+
+</body>
+</html>
